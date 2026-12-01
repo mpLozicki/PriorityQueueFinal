@@ -34,7 +34,15 @@ public class ResourceManagement
    */
   public ResourceManagement( String fileNames[], Double budget )
   {
-    /* Create a department for each file listed in fileNames */
+    departmentPQ = new PriorityQueue<Department>();
+
+this.budget = budget;
+this.remainingBudget = budget;
+
+for (String fileName : fileNames) {
+    Department department = new Department(fileName);
+    departmentPQ.add(department);
+}
     
     
     /* Simulate the algorithm for picking the items to purchase */
@@ -75,7 +83,34 @@ class Department implements Comparable<Department>
    * Constructor to build a Department from the information in the given fileName
    */
   public Department( String fileName ){
-    /* Open the fileName, create items based on the contents, and add those items to itemsDesired */
+    public Department(String fileName) {
+    File file = new File(fileName);
+    Scanner input;
+
+    try {
+        input = new Scanner(file);
+    } catch (Exception e) {
+        System.out.println("The file " + fileName + " was not found.");
+        return;
+    }
+
+    name = input.next();
+    priority = 0.0;
+
+    itemsDesired = new LinkedList<Item>();
+    itemsReceived = new LinkedList<Item>();
+    itemsRemoved = new LinkedList<Item>();
+
+    while (input.hasNext()) {
+        String itemName = input.next();
+        double itemPrice = input.nextDouble();
+
+        Item item = new Item(itemName, itemPrice);
+        itemsDesired.add(item);
+    }
+
+    input.close();
+}
   }
   
   /*
